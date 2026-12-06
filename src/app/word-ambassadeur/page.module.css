@@ -33,6 +33,10 @@
   margin: 0 0 8px;
 }
 
+.handwrittenOnLight {
+  color: var(--eucalyptus);
+}
+
 .hero h1 {
   color: var(--white);
   font-size: clamp(3rem, 10vw, 7.4rem);
@@ -108,7 +112,7 @@
 }
 
 .valueSection {
-  padding: 68px 20px 76px;
+  padding: 48px 20px 54px;
 }
 
 .valueInner {
@@ -214,45 +218,247 @@
 }
 
 .process {
-  background: var(--sand);
-  display: grid;
-  gap: clamp(36px, 7vw, 72px);
-  padding: clamp(68px, 10vw, 120px) clamp(20px, 7vw, 100px);
+  background:
+    radial-gradient(circle at 86% 12%, rgba(138, 157, 139, 0.18), transparent 42%),
+    linear-gradient(180deg, #ede4d4 0%, var(--sand) 100%);
+  border-bottom: 1px solid rgba(66, 86, 69, 0.14);
+  border-top: 1px solid rgba(66, 86, 69, 0.14);
+  padding: clamp(64px, 9vw, 118px) clamp(20px, 6vw, 80px);
 }
 
-.processInner {
+.processContainer {
   display: grid;
-  gap: 0;
+  gap: clamp(36px, 5vw, 56px);
   margin: 0 auto;
-  max-width: 1080px;
+  max-width: 1180px;
   width: 100%;
 }
 
-.step {
-  border-top: 1px solid rgba(66, 86, 69, 0.26);
+.processOverview {
+  align-items: center;
+  display: grid;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.processIntro {
   display: grid;
   gap: 16px;
-  padding: 25px 0;
 }
 
-.stepNumber {
-  color: var(--sage);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.step h3,
-.step p {
+.processIntro h2 {
+  color: var(--pine);
+  font-size: clamp(2.35rem, 7vw, 3.6rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
   margin: 0;
 }
 
-.step h3 {
-  color: var(--pine);
-  font-size: 1.3rem;
+.processLead {
+  color: var(--ink);
+  font-size: clamp(1.04rem, 1.8vw, 1.16rem);
+  line-height: 1.68;
+  margin: 4px 0 0;
+  max-width: 56ch;
 }
 
-.step p {
+.processBody {
   color: var(--eucalyptus);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 56ch;
+}
+
+.processFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.processFacts li {
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(66, 86, 69, 0.18);
+  color: var(--pine);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+.sponsorShowcase {
+  background: var(--white);
+  border: 1px solid rgba(66, 86, 69, 0.18);
+  box-shadow: var(--shadow);
+  margin: 0;
+  overflow: hidden;
+}
+
+.sponsorMedia {
+  background: #7f8d77;
+  overflow: hidden;
+}
+
+.sponsorImage {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.sponsorCaption {
+  border-top: 1px solid rgba(66, 86, 69, 0.12);
+  display: grid;
+  gap: 6px;
+  padding: 18px 22px 20px;
+}
+
+.sponsorEyebrow {
+  color: var(--pine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sponsorCaption p {
+  color: var(--eucalyptus);
+  font-size: 0.93rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.processSteps {
+  display: grid;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stepCard {
+  background: rgba(255, 253, 248, 0.84);
+  border: 1px solid rgba(66, 86, 69, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 34px);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.stepCard:hover {
+  border-color: rgba(66, 86, 69, 0.34);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.stepHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stepNumber {
+  color: var(--pine);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.stepIcon {
+  align-items: center;
+  background: rgba(138, 157, 139, 0.16);
+  border: 1px solid rgba(66, 86, 69, 0.14);
+  border-radius: 999px;
+  color: var(--pine);
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  width: 40px;
+}
+
+.stepCard h3 {
+  color: var(--pine);
+  font-size: 1.32rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 4px 0 0;
+}
+
+.stepText {
+  color: var(--eucalyptus);
+  font-size: 0.97rem;
+  line-height: 1.66;
+  margin: 0;
+}
+
+.stepMeta {
+  border-top: 1px solid rgba(66, 86, 69, 0.14);
+  color: var(--pine);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: auto 0 0;
+  padding-top: 14px;
+}
+
+.processCtaBar {
+  align-items: start;
+  background: var(--pine);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  padding: clamp(24px, 3.5vw, 34px) clamp(22px, 4vw, 40px);
+}
+
+.processCtaBar h3 {
+  color: var(--white);
+  font-size: clamp(1.2rem, 2.4vw, 1.48rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.processCtaBar p {
+  color: rgba(255, 253, 248, 0.82);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 6px 0 0;
+  max-width: 58ch;
+}
+
+.processCtaButton {
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--white);
+  color: var(--pine);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  gap: 9px;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.processCtaButton:hover,
+.processCtaButton:focus-visible {
+  background: var(--paper);
+  transform: translateY(-1px);
 }
 
 .contact {
@@ -350,7 +556,7 @@
 
 @media (min-width: 760px) {
   .valueSection {
-    padding: 92px clamp(32px, 6vw, 80px) 104px;
+    padding: 64px clamp(32px, 6vw, 80px) 72px;
   }
 }
 
@@ -395,23 +601,26 @@
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   }
 
-  .processInner {
+  .processOverview {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .processSteps {
+    gap: 24px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .step {
-    border-left: 1px solid rgba(66, 86, 69, 0.26);
-    padding: 26px 30px;
-  }
-
-  .step:last-child {
-    border-right: 1px solid rgba(66, 86, 69, 0.26);
+  .processCtaBar {
+    align-items: center;
+    flex-direction: row;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heroButton,
-  .submitButton {
+  .submitButton,
+  .stepCard,
+  .processCtaButton {
     transition: none;
   }
 }

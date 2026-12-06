@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Globe2, HeartHandshake } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, BadgeCheck, Globe2, HeartHandshake, Mail, MessageSquare } from "lucide-react";
 import { AmbassadorTicker } from "@/components/AmbassadorTicker";
 import { AmbassadorContactForm } from "./AmbassadorContactForm";
 import styles from "./page.module.css";
@@ -28,6 +29,36 @@ const benefits = [
     title: "Ambassadeursbadge",
     text: "Je ontvangt een digitale Stuk Verdriet-ambassadeursbadge voor gebruik op je eigen website of sociale kanalen."
   }
+];
+
+const processSteps = [
+  {
+    number: "01",
+    icon: Mail,
+    title: "Laat je gegevens achter",
+    text: "Vul het korte formulier onderaan deze pagina in met jullie organisatienaam, contactpersoon en website. Vertel eventueel in een paar zinnen waarom de missie van Stuk Verdriet bij jullie past.",
+    meta: "Vrijblijvend · Reactie binnen 2 werkdagen"
+  },
+  {
+    number: "02",
+    icon: MessageSquare,
+    title: "Persoonlijke afstemming",
+    text: "We nemen persoonlijk contact op om kort kennis te maken. Je stuurt jullie logo (bij voorkeur als SVG of PNG) en de gewenste websitelink door, en ontvangt een overzichtelijke factuur voor de eenmalige bijdrage van €250.",
+    meta: "Eén factuur · Geen abonnement of verlenging"
+  },
+  {
+    number: "03",
+    icon: BadgeCheck,
+    title: "Zichtbaar naast onze missie",
+    text: "Zodra alles rond is, plaatsen we jullie logo op een vaste, gelijkwaardige plek in het ambassadeurslint op de website. Daarnaast ontvang je de digitale Stuk Verdriet-ambassadeursbadge voor jullie eigen website of kanalen.",
+    meta: "Blijvende vermelding · Inclusief digitale badge"
+  }
+];
+
+const processFacts = [
+  "€250 eenmalige bijdrage",
+  "Geen automatische verlenging",
+  "Overzichtelijke factuur via de stichting"
 ];
 
 export default function WordAmbassadeurPage() {
@@ -82,26 +113,78 @@ export default function WordAmbassadeurPage() {
       </section>
 
       <section className={styles.process} aria-labelledby="process-title">
-        <header className={`${styles.sectionHeading} ${styles.processInner}`}>
-          <p className={styles.handwritten}>Persoonlijk geregeld</p>
-          <h2 id="process-title">Zo werkt het</h2>
-        </header>
-        <div className={styles.processInner}>
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>1</span>
-            <h3>Laat je gegevens achter</h3>
-            <p>Vertel kort wie jullie zijn en waarom de missie van Stuk Verdriet past.</p>
-          </article>
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>2</span>
-            <h3>Stem de vermelding af</h3>
-            <p>We nemen persoonlijk contact op over het logo, de link en de eenmalige bijdrage.</p>
-          </article>
-          <article className={styles.step}>
-            <span className={styles.stepNumber}>3</span>
-            <h3>Word zichtbaar ambassadeur</h3>
-            <p>Na afstemming plaatsen we het logo in het lint en ontvang je de digitale badge.</p>
-          </article>
+        <div className={styles.processContainer}>
+          <div className={styles.processOverview}>
+            <div className={styles.processIntro}>
+              <p className={`${styles.handwritten} ${styles.handwrittenOnLight}`}>Persoonlijk geregeld</p>
+              <h2 id="process-title">Zo werkt het</h2>
+              <p className={styles.processLead}>
+                Ambassadeur worden van Stichting Stuk Verdriet gaat zonder ingewikkelde contracten of
+                commerciële druk. We houden het bewust persoonlijk, transparant en overzichtelijk: één
+                eenmalige bijdrage, korte lijnen en een blijvende, rustige plek naast onze missie.
+              </p>
+              <p className={styles.processBody}>
+                Met die steun maken we nieuwe podcastafleveringen mogelijk, houden we de SNAAR-community
+                vrij toegankelijk en geven we jongeren, jongvolwassenen en naasten ruimte om eerlijk over
+                rouw, verlies en verder leven te praten.
+              </p>
+              <ul className={styles.processFacts} aria-label="Kernpunten van het ambassadeurschap">
+                {processFacts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            </div>
+
+            <figure className={styles.sponsorShowcase}>
+              <div className={styles.sponsorMedia}>
+                <Image
+                  src="/img/AYAFonds/aya-banner.jpg"
+                  alt="Vorige sponsors en partners: Tuincentrum Leurs, AYA Fonds en Vullings Media"
+                  width={1024}
+                  height={576}
+                  sizes="(min-width: 960px) 520px, calc(100vw - 40px)"
+                  className={styles.sponsorImage}
+                />
+              </div>
+              <figcaption className={styles.sponsorCaption}>
+                <span className={styles.sponsorEyebrow}>Zij gingen je voor</span>
+                <p>
+                  Partners zoals Tuincentrum Leurs, het AYA Fonds en Vullings Media hielpen eerder al mee
+                  om Stuk Verdriet zichtbaar en hoorbaar te maken.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <ol className={styles.processSteps}>
+            {processSteps.map(({ number, icon: Icon, title, text, meta }) => (
+              <li className={styles.stepCard} key={number}>
+                <div className={styles.stepHeader}>
+                  <span className={styles.stepNumber}>Stap {number}</span>
+                  <span className={styles.stepIcon} aria-hidden="true">
+                    <Icon size={20} strokeWidth={1.7} />
+                  </span>
+                </div>
+                <h3>{title}</h3>
+                <p className={styles.stepText}>{text}</p>
+                <p className={styles.stepMeta}>{meta}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className={styles.processCtaBar}>
+            <div>
+              <h3>Liever eerst even kennismaken of iets afstemmen?</h3>
+              <p>
+                Stuur gerust een kort bericht via het formulier hieronder — we denken graag persoonlijk met
+                je mee over wat past bij jullie organisatie.
+              </p>
+            </div>
+            <a className={styles.processCtaButton} href="#interesse">
+              Naar het formulier
+              <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 

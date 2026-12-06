@@ -82,7 +82,11 @@
   display: flex;
 }
 
-.ribbon:hover .track,
+/*
+ * Alleen pauzeren wanneer iemand met het toetsenbord in het lint staat, zodat de
+ * link onder de focus niet wegloopt. Nadrukkelijk niet op :hover - de band is
+ * paginabreed, dus een muis die daar toevallig stilstaat zou het lint stilzetten.
+ */
 .ribbon:focus-within .track {
   animation-play-state: paused;
 }
@@ -179,10 +183,16 @@
   }
 }
 
+/*
+ * Wie in het systeem heeft aangegeven minder beweging te willen, krijgt geen
+ * doorlopende animatie. Het lint blijft dan wel een slider: zelf horizontaal
+ * door te schuiven of te swipen.
+ */
 @media (prefers-reduced-motion: reduce) {
   .lane {
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
   }
 
   .track {
@@ -191,5 +201,10 @@
 
   .run[aria-hidden="true"] {
     display: none;
+  }
+
+  .logoCell,
+  .invite {
+    scroll-snap-align: start;
   }
 }
