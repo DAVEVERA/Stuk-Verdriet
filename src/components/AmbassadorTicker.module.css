@@ -184,27 +184,7 @@
 }
 
 /*
- * Wie in het systeem heeft aangegeven minder beweging te willen, krijgt geen
- * doorlopende animatie. Het lint blijft dan wel een slider: zelf horizontaal
- * door te schuiven of te swipen.
+ * Bewust GEEN @media (prefers-reduced-motion: reduce) hier: de opdrachtgever wil
+ * dat het ambassadeurslint voor iedere bezoeker schuift. Niet terugzetten zonder
+ * dat opnieuw met de opdrachtgever af te stemmen.
  */
-@media (prefers-reduced-motion: reduce) {
-  .lane {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-  }
-
-  .track {
-    animation: none;
-  }
-
-  .run[aria-hidden="true"] {
-    display: none;
-  }
-
-  .logoCell,
-  .invite {
-    scroll-snap-align: start;
-  }
-}

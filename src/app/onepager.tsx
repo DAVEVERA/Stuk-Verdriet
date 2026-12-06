@@ -10,6 +10,7 @@ import { likeInterview, shareInterview, submitInterviewComment, likeComment } fr
 import { type OnepagerPanel } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase";
 import { getThemeArticles } from "@/lib/theme-articles";
+import { Heart } from "lucide-react";
 
 type OnepagerProps = {
   initialPanel?: OnepagerPanel | null;
@@ -136,14 +137,28 @@ export async function Onepager({ initialPanel = null, initialTheme = null, submi
 
         <section className="aya-support-banner" aria-label="Partners en AYA Fonds">
           <div className="aya-banner-inner">
-            <Image
-              className="aya-banner-image"
-              src="/img/AYAFonds/aya-banner.jpg"
-              alt="Tuincentrum Leurs, AYA Fonds en Vullings Media"
-              width={1024}
-              height={576}
-              sizes="(min-width: 1292px) 1180px, calc(100vw - 36px)"
-            />
+            <div className="aya-banner-copy">
+              <a className="aya-logo-link" href="https://ayafonds.nl/" aria-label="Bezoek AYAfonds.nl">
+                <Image
+                  src="/img/AYAFonds/Embleem_logo_paars.svg"
+                  alt="AYA Fonds"
+                  width={148}
+                  height={125}
+                />
+              </a>
+              <h2 id="aya-support-title">{copy.ayaTitle}</h2>
+              <p>{copy.ayaBody}</p>
+              <p className="aya-cta-line">{copy.ayaCtaLine}</p>
+              <div className="aya-banner-actions" aria-label="AYA Fonds acties">
+                <a className="aya-donate-button" href="https://ayafonds.nl/" target="_self">
+                  {copy.ayaSecondaryLabel}
+                </a>
+                <a className="aya-donate-button aya-donate-primary" href="https://ayafonds.nl/doneer/" target="_self">
+                  {copy.ayaPrimaryLabel}
+                  <Heart size={18} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
