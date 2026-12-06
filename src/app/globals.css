@@ -1992,124 +1992,31 @@ p {
   z-index: -1;
 }
 
-.aya-banner-inner {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(255, 189, 0, 0.14), transparent 34%),
-    linear-gradient(135deg, rgba(50, 36, 90, 0.84), rgba(66, 86, 69, 0.62)),
-    var(--pine);
-  backdrop-filter: blur(10px);
-  border: 0;
-  border-radius: 8px;
-  box-shadow:
-    0 22px 80px rgba(24, 34, 26, 0.16),
-    0 0 44px rgba(66, 86, 69, 0.2);
-  display: grid;
-  gap: clamp(18px, 3vw, 28px);
+.aya-banner-media {
+  border-radius: clamp(8px, 1.5vw, 14px);
+  display: block;
   margin: 0 auto;
   max-width: 1180px;
   overflow: hidden;
-  padding: clamp(22px, 4vw, 46px);
   position: relative;
+  width: 100%;
+}
+
+.aya-banner-media:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.aya-banner-media picture,
+.aya-banner-media picture img {
+  display: block;
+  width: 100%;
 }
 
 .aya-banner-image {
   display: block;
   height: auto;
   width: 100%;
-}
-
-.aya-logo-link {
-  align-items: center;
-  background: transparent;
-  display: block;
-  height: clamp(64px, 12vw, 96px);
-  justify-self: start;
-  overflow: hidden;
-  position: relative;
-  width: clamp(78px, 14vw, 116px);
-}
-
-.aya-logo-link img {
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
-.aya-banner-copy {
-  display: grid;
-  gap: clamp(12px, 2vw, 18px);
-  max-width: 680px;
-}
-
-.aya-banner-copy h2 {
-  color: var(--white);
-  font-size: clamp(1.8rem, 5.5vw, 3.4rem);
-  line-height: 1.02;
-  max-width: 24ch;
-}
-
-.aya-banner-copy p:not(.aya-cta-line) {
-  color: rgba(255, 253, 248, 0.82);
-  font-size: clamp(0.98rem, 2vw, 1.14rem);
-  line-height: 1.65;
-  max-width: 52ch;
-}
-
-.aya-cta-line {
-  color: var(--white);
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin-top: 4px;
-}
-
-.aya-banner-actions {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.aya-donate-button {
-  align-items: center;
-  background: rgba(255, 253, 248, 0.12);
-  border: 1px solid rgba(255, 253, 248, 0.3);
-  color: var(--white);
-  display: inline-flex;
-  font-weight: 800;
-  gap: 9px;
-  justify-content: center;
-  min-height: 50px;
-  padding: 12px 24px;
-  text-decoration: none;
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-  width: 100%;
-}
-
-.aya-donate-button:hover,
-.aya-donate-button:focus-visible {
-  background: rgba(255, 253, 248, 0.22);
-  border-color: rgba(255, 253, 248, 0.5);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.aya-donate-primary {
-  background: #ffbd00;
-  border-color: #ffbd00;
-  color: #32245a;
-}
-
-.aya-donate-primary:hover,
-.aya-donate-primary:focus-visible {
-  background: #ffd24d;
-  border-color: #ffd24d;
-  color: #32245a;
 }
 
 .contact-actions {
@@ -7579,14 +7486,6 @@ textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aya-banner-actions {
-    flex-direction: row;
-  }
-
-  .aya-donate-button {
-    width: auto;
-  }
-
   .podcast-admin-grid {
     grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
   }
@@ -7784,9 +7683,8 @@ textarea {
     inset: 10px 8px;
   }
 
-  .aya-banner-inner {
-    border-radius: 8px;
-    padding: clamp(22px, 6vw, 34px);
+  .aya-banner-media {
+    max-width: 520px;
   }
 
   .episode-signup-section {
