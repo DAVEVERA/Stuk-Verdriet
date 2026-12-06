@@ -88,7 +88,7 @@ export default function WordAmbassadeurPage() {
             Nieuwe logo&apos;s kunnen later eenvoudig worden toegevoegd.
           </p>
         </header>
-        <AmbassadorTicker labelledBy="ticker-title" />
+        <AmbassadorTicker labelledBy="ticker-title" inviteHref="#interesse" />
       </section>
 
       <section className={styles.process} aria-labelledby="process-title">

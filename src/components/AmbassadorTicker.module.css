@@ -1,88 +1,115 @@
 .ribbon {
-  --ribbon-gap: clamp(0px, 0.6vw, 8px);
   --ribbon-lane: #f2efe9;
-  --logo-box-w: clamp(128px, 24vw, 178px);
-  --logo-box-h: clamp(36px, 6.5vw, 46px);
-  --logo-pad: clamp(14px, 3.5vw, 32px);
+  --ribbon-rule: rgba(66, 86, 69, 0.18);
+  --cell-w: clamp(132px, 26vw, 200px);
+  --cell-h: 76px;
+  --logo-h: clamp(34px, 6.5vw, 44px);
   background: var(--ribbon-lane);
-  border-bottom: 1px solid rgba(66, 86, 69, 0.22);
-  border-top: 1px solid rgba(66, 86, 69, 0.22);
+  border-bottom: 1px solid rgba(66, 86, 69, 0.24);
+  border-top: 1px solid rgba(66, 86, 69, 0.24);
   color: var(--pine);
+}
+
+/* ---------- Kop boven het lint ---------- */
+
+/* Zelfde rooster als .content-band > .section-heading, zodat de kop uitlijnt met de rest van de pagina. */
+.header {
+  --header-gutter: clamp(18px, 4vw, 56px);
+  margin-inline: auto;
+  max-width: calc(1180px + var(--header-gutter) * 2);
+  padding: clamp(26px, 5vw, 46px) var(--header-gutter) clamp(16px, 2.6vw, 24px);
+}
+
+.header h2 {
+  color: var(--pine);
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.header p {
+  color: var(--eucalyptus);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin: 8px 0 0;
+  max-width: 48ch;
+}
+
+/* ---------- Het lint ---------- */
+
+.lane {
   overflow: hidden;
-  padding-block: 14px;
   position: relative;
 }
 
-.ribbon::before,
-.ribbon::after {
+.withHeader .lane {
+  border-top: 1px solid var(--ribbon-rule);
+}
+
+.lane::before,
+.lane::after {
   content: "";
   inset-block: 0;
   pointer-events: none;
   position: absolute;
-  width: clamp(24px, 7vw, 110px);
+  width: clamp(20px, 6vw, 96px);
   z-index: 2;
 }
 
-.ribbon::before {
-  background: linear-gradient(90deg, var(--ribbon-lane), transparent);
+.lane::before {
+  background: linear-gradient(90deg, var(--ribbon-lane), rgba(242, 239, 233, 0));
   left: 0;
 }
 
-.ribbon::after {
-  background: linear-gradient(270deg, var(--ribbon-lane), transparent);
+.lane::after {
+  background: linear-gradient(270deg, var(--ribbon-lane), rgba(242, 239, 233, 0));
   right: 0;
 }
 
+/*
+ * Twee identieke runs achter elkaar. De animatie schuift precies één run op,
+ * zodat de overgang naar de kopie niet te zien is en het lint oneindig doorloopt.
+ */
 .track {
-  animation: ambassador-ribbon 38s linear infinite;
+  animation: ambassador-ribbon 72s linear infinite;
   display: flex;
-  gap: var(--ribbon-gap);
-  min-width: max-content;
   width: max-content;
   will-change: transform;
 }
 
-.group {
-  align-items: center;
+.run {
   display: flex;
-  gap: var(--ribbon-gap);
-  padding-left: var(--ribbon-gap);
 }
 
-.logoItem,
-.placeholder {
+.ribbon:hover .track,
+.ribbon:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* ---------- Cellen, sluitend tegen elkaar ---------- */
+
+.logoCell,
+.invite {
   align-items: center;
-  background: var(--ribbon-lane);
-  display: inline-flex;
+  border-right: 1px solid var(--ribbon-rule);
+  display: flex;
   flex: 0 0 auto;
+  height: var(--cell-h);
   justify-content: center;
-  min-height: 64px;
   text-decoration: none;
 }
 
-.logoItem {
-  padding: 7px var(--logo-pad);
-  position: relative;
-  width: calc(var(--logo-box-w) + var(--logo-pad) * 2);
+.logoCell {
+  background: var(--ribbon-lane);
+  padding-inline: clamp(14px, 3vw, 28px);
+  width: var(--cell-w);
 }
 
-.logoItem::before {
-  background: rgba(66, 86, 69, 0.2);
-  content: "";
-  inset-block: 12px;
-  left: 0;
-  position: absolute;
-  width: 1px;
-}
-
-.group > .logoItem:first-child::before {
-  content: none;
-}
-
-.logoItem img {
+.logoCell img {
   display: block;
   filter: grayscale(1);
-  height: calc(var(--logo-box-h) * var(--logo-scale, 1));
+  height: calc(var(--logo-h) * var(--logo-scale, 1));
   mix-blend-mode: multiply;
   object-fit: contain;
   opacity: 0.78;
@@ -90,63 +117,70 @@
   width: 100%;
 }
 
-.logoLink:hover img,
-.logoLink:focus-visible img {
+.logoCell:hover img,
+.logoCell:focus-visible img {
   filter: grayscale(0);
   opacity: 1;
 }
 
-.logoLink:focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: -2px;
+/* De uitnodiging is het enige gekleurde vlak in het lint. */
+.invite {
+  background: var(--pine);
+  color: var(--white);
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+  padding-inline: clamp(16px, 3.5vw, 30px);
+  text-align: center;
+  transition: background 200ms ease;
+  width: clamp(166px, 32vw, 248px);
 }
 
-.placeholder {
-  border-left: 1px solid rgba(66, 86, 69, 0.2);
-  color: var(--pine);
-  gap: 12px;
-  padding: 8px clamp(22px, 4vw, 54px);
+.invite:hover,
+.invite:focus-visible {
+  background: #35472f;
 }
 
-.placeholderMark {
-  align-items: center;
-  border: 1px solid rgba(66, 86, 69, 0.45);
-  border-radius: 999px;
-  display: inline-flex;
+.inviteLead {
+  color: rgba(255, 253, 248, 0.76);
   font-size: 0.78rem;
+}
+
+.inviteCta {
+  font-size: 0.97rem;
   font-weight: 700;
-  height: 35px;
-  justify-content: center;
-  width: 35px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.placeholderCopy {
-  display: grid;
-  line-height: 1.15;
+.logoCell:focus-visible,
+.invite:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: -3px;
 }
 
-.placeholderCopy strong {
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.placeholderCopy span {
-  color: var(--eucalyptus);
-  font-size: 0.76rem;
+.invite:focus-visible {
+  outline-color: var(--white);
 }
 
 @keyframes ambassador-ribbon {
-  from {
-    transform: translateX(calc(-50% - (var(--ribbon-gap) / 2)));
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .ribbon {
+    --cell-h: 68px;
   }
 
-  to {
-    transform: translateX(0);
+  .track {
+    animation-duration: 46s;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ribbon {
+  .lane {
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
@@ -155,7 +189,7 @@
     animation: none;
   }
 
-  .group[aria-hidden="true"] {
+  .run[aria-hidden="true"] {
     display: none;
   }
 }

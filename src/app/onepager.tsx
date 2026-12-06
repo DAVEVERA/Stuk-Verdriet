@@ -75,7 +75,11 @@ export async function Onepager({ initialPanel = null, initialTheme = null, submi
       <SiteDesignStyles settings={sectionDesign} />
       <h1 className="sr-only">Stuk Verdriet - podcast en community over rouw, verlies en verder leven</h1>
       <Hero latest={latest} episodes={episodes} slides={copy.heroSlides} />
-      <AmbassadorTicker className="homepage-ambassador-ticker" />
+      <AmbassadorTicker
+        className="homepage-ambassador-ticker"
+        title="Onze ambassadeurs"
+        intro="Organisaties die Stuk Verdriet mede mogelijk maken, zodat verhalen over rouw, verlies en verder leven hoorbaar blijven."
+      />
       <div className="story-gradient-flow">
         <DonationBanner />
 
