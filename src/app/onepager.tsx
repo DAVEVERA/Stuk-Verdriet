@@ -1,5 +1,5 @@
 import Image, { getImageProps } from "next/image";
-import { Heart } from "lucide-react";
+import { AmbassadorTicker } from "@/components/AmbassadorTicker";
 import { FlyoutOverlay } from "@/components/FlyoutOverlay";
 import { InterviewGrid } from "@/components/InterviewGrid";
 import { SiteDesignStyles } from "@/components/SiteDesignStyles";
@@ -75,6 +75,7 @@ export async function Onepager({ initialPanel = null, initialTheme = null, submi
       <SiteDesignStyles settings={sectionDesign} />
       <h1 className="sr-only">Stuk Verdriet - podcast en community over rouw, verlies en verder leven</h1>
       <Hero latest={latest} episodes={episodes} slides={copy.heroSlides} />
+      <AmbassadorTicker className="homepage-ambassador-ticker" />
       <div className="story-gradient-flow">
         <DonationBanner />
 
@@ -129,24 +130,16 @@ export async function Onepager({ initialPanel = null, initialTheme = null, submi
           ) : null}
         </section>
 
-        <section className="aya-support-banner" aria-labelledby="aya-support-title">
+        <section className="aya-support-banner" aria-label="Partners en AYA Fonds">
           <div className="aya-banner-inner">
-            <div className="aya-banner-copy">
-              <a className="aya-logo-link" href="https://ayafonds.nl/" aria-label="Bezoek AYAfonds.nl">
-                <Image src="/img/AYAFonds/Embleem_logo_paars.svg" alt="AYA Fonds" width={148} height={125} />
-              </a>
-              <h2 id="aya-support-title">{copy.ayaTitle}</h2>
-              <p>{copy.ayaBody}</p>
-              <p className="aya-cta-line">{copy.ayaCtaLine}</p>
-              <div className="aya-banner-actions" aria-label="AYA Fonds acties">
-                <a className="aya-donate-button" href="https://ayafonds.nl/" target="_self">
-                  {copy.ayaSecondaryLabel}
-                </a>
-                <a className="aya-donate-button aya-donate-primary" href="https://ayafonds.nl/doneer/" target="_self">
-                  {copy.ayaPrimaryLabel} <Heart size={18} aria-hidden />
-                </a>
-              </div>
-            </div>
+            <Image
+              className="aya-banner-image"
+              src="/img/AYAFonds/aya-banner.jpg"
+              alt="Tuincentrum Leurs, AYA Fonds en Vullings Media"
+              width={1024}
+              height={576}
+              sizes="(min-width: 1292px) 1180px, calc(100vw - 36px)"
+            />
           </div>
         </section>
 

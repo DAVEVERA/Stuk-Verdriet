@@ -13,6 +13,7 @@ const staticPaths = [
   "/community",
   "/over",
   "/contact",
+  "/word-ambassadeur",
   "/wie-zijn-wij",
   "/beleidsplan",
   "/bestuur-en-beloningsbeleid",

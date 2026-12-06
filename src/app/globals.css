@@ -1993,23 +1993,23 @@ p {
 }
 
 .aya-banner-inner {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(255, 189, 0, 0.14), transparent 34%),
-    linear-gradient(135deg, rgba(50, 36, 90, 0.84), rgba(66, 86, 69, 0.62)), var(--pine);
+  background: transparent;
   border: 0;
   border-radius: 8px;
   box-shadow:
     0 22px 80px rgba(24, 34, 26, 0.16),
     0 0 44px rgba(66, 86, 69, 0.2);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  display: grid;
-  gap: clamp(18px, 3vw, 28px);
   margin: 0 auto;
   max-width: 1180px;
   overflow: hidden;
-  padding: clamp(22px, 4vw, 46px);
+  padding: 0;
   position: relative;
+}
+
+.aya-banner-image {
+  display: block;
+  height: auto;
+  width: 100%;
 }
 
 .aya-logo-link {
@@ -7780,7 +7780,7 @@ textarea {
 
   .aya-banner-inner {
     border-radius: 8px;
-    padding: 22px 18px;
+    padding: 0;
   }
 
   .episode-signup-section {
@@ -7998,6 +7998,11 @@ textarea {
   .story-gradient-flow {
     margin-top: -72px;
     padding-top: 104px;
+  }
+
+  .homepage-ambassador-ticker + .story-gradient-flow {
+    margin-top: -1px;
+    padding-top: 32px;
   }
 
   .hero {

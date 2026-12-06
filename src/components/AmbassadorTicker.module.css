@@ -1,0 +1,161 @@
+.ribbon {
+  --ribbon-gap: clamp(0px, 0.6vw, 8px);
+  --ribbon-lane: #f2efe9;
+  --logo-box-w: clamp(128px, 24vw, 178px);
+  --logo-box-h: clamp(36px, 6.5vw, 46px);
+  --logo-pad: clamp(14px, 3.5vw, 32px);
+  background: var(--ribbon-lane);
+  border-bottom: 1px solid rgba(66, 86, 69, 0.22);
+  border-top: 1px solid rgba(66, 86, 69, 0.22);
+  color: var(--pine);
+  overflow: hidden;
+  padding-block: 14px;
+  position: relative;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  inset-block: 0;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(24px, 7vw, 110px);
+  z-index: 2;
+}
+
+.ribbon::before {
+  background: linear-gradient(90deg, var(--ribbon-lane), transparent);
+  left: 0;
+}
+
+.ribbon::after {
+  background: linear-gradient(270deg, var(--ribbon-lane), transparent);
+  right: 0;
+}
+
+.track {
+  animation: ambassador-ribbon 38s linear infinite;
+  display: flex;
+  gap: var(--ribbon-gap);
+  min-width: max-content;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  align-items: center;
+  display: flex;
+  gap: var(--ribbon-gap);
+  padding-left: var(--ribbon-gap);
+}
+
+.logoItem,
+.placeholder {
+  align-items: center;
+  background: var(--ribbon-lane);
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-height: 64px;
+  text-decoration: none;
+}
+
+.logoItem {
+  padding: 7px var(--logo-pad);
+  position: relative;
+  width: calc(var(--logo-box-w) + var(--logo-pad) * 2);
+}
+
+.logoItem::before {
+  background: rgba(66, 86, 69, 0.2);
+  content: "";
+  inset-block: 12px;
+  left: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.group > .logoItem:first-child::before {
+  content: none;
+}
+
+.logoItem img {
+  display: block;
+  filter: grayscale(1);
+  height: calc(var(--logo-box-h) * var(--logo-scale, 1));
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  opacity: 0.78;
+  transition: filter 240ms ease, opacity 240ms ease;
+  width: 100%;
+}
+
+.logoLink:hover img,
+.logoLink:focus-visible img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.logoLink:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
+}
+
+.placeholder {
+  border-left: 1px solid rgba(66, 86, 69, 0.2);
+  color: var(--pine);
+  gap: 12px;
+  padding: 8px clamp(22px, 4vw, 54px);
+}
+
+.placeholderMark {
+  align-items: center;
+  border: 1px solid rgba(66, 86, 69, 0.45);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 700;
+  height: 35px;
+  justify-content: center;
+  width: 35px;
+}
+
+.placeholderCopy {
+  display: grid;
+  line-height: 1.15;
+}
+
+.placeholderCopy strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.placeholderCopy span {
+  color: var(--eucalyptus);
+  font-size: 0.76rem;
+}
+
+@keyframes ambassador-ribbon {
+  from {
+    transform: translateX(calc(-50% - (var(--ribbon-gap) / 2)));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+}

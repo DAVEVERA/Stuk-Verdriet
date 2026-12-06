@@ -39,6 +39,7 @@ import { ConsentScript } from '@/components/ConsentScript';
 import { DanielaStoryPopout } from '@/components/DanielaStoryPopout';
 import { FamilyStoryPopout } from '@/components/FamilyStoryPopout';
 import { HeroSlider } from '@/components/HeroSlider';
+import { PodcastFriendCallout } from '@/components/PodcastFriendCallout';
 import { SusanStoryPopout } from '@/components/SusanStoryPopout';
 import { SocialFollowTrigger } from '@/components/SocialFollowTrigger';
 import { useSectionContrast } from '@/hooks/useSectionContrast';
@@ -117,6 +118,7 @@ export function Footer({ socialLinks: _socialLinks, logoUrl }: { socialLinks: So
         ))}
         <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>
         <Link href="/bedrijfsgegevens">Bedrijfsgegevens</Link>
+        <Link href="/word-ambassadeur">Word ambassadeur</Link>
         <Link href="/privacy">Privacyverklaring</Link>
         <Link href="/verwerkers">Verwerkers</Link>
         <Link href="/bewaartermijnen">Bewaartermijnen</Link>
@@ -863,6 +865,7 @@ export function DonationBanner() {
   return (
     <section className="donation-band" id="steun" aria-labelledby="donation-band-title">
       <div className="donation-band-inner">
+        <PodcastFriendCallout />
         <div className="donation-band-copy">
           <p className="donation-band-eyebrow">
             <Heart aria-hidden="true" /> Steun de stichting

@@ -72,13 +72,13 @@ test("applyBoardComposition replaces table rows and is a no-op for no members", 
   ];
   const members: BoardMemberView[] = [
     { name: "Susan", fullName: "Susan Mathijssen", role: "Voorzitter", tagline: "", image: "", imageAlt: "", objectPosition: "" },
-    { name: "Anita", fullName: "Anita Franken-Triemstra", role: "Penningmeester", tagline: "", image: "", imageAlt: "", objectPosition: "" }
+    { name: "Marleen", fullName: "Marleen", role: "Penningmeester", tagline: "", image: "", imageAlt: "", objectPosition: "" }
   ];
 
   const applied = applyBoardComposition(sections, members);
   const table = applied[0].blocks[1];
   if (table.kind !== "table") throw new Error("expected a table block");
-  assert.deepEqual(table.rows, [["Susan Mathijssen", "Voorzitter"], ["Anita Franken-Triemstra", "Penningmeester"]]);
+  assert.deepEqual(table.rows, [["Susan Mathijssen", "Voorzitter"], ["Marleen", "Penningmeester"]]);
   // Original is untouched (pure)
   const originalTable = sections[0].blocks[1];
   if (originalTable.kind !== "table") throw new Error("expected a table block");
