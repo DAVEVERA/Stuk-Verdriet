@@ -36,11 +36,11 @@ export default function WordAmbassadeurPage() {
       <section className={styles.hero} aria-labelledby="ambassador-title">
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.handwritten}>Maak ruimte voor verhalen die gehoord mogen worden</p>
+            <p className={styles.handwritten}>Een klein gebaar. Een blijvende plek.</p>
             <h1 id="ambassador-title">Word ambassadeur</h1>
             <p className={styles.heroLead}>
-              Laat als organisatie zien dat verdriet er mag zijn. Met jullie steun blijft Stuk Verdriet
-              een plek voor eerlijke gesprekken, herkenning en verbinding.
+              Het ambassadeurschap is bedoeld voor organisaties die de missie van Stuk Verdriet
+              onderschrijven en daar op een rustige, geloofwaardige manier naast willen staan.
             </p>
           </div>
           <aside className={styles.offer} aria-label="Ambassadeursbijdrage">
@@ -52,18 +52,8 @@ export default function WordAmbassadeurPage() {
         </div>
       </section>
 
-      <section className={styles.valueSection} aria-labelledby="value-title">
+      <section className={styles.valueSection} aria-label="Wat het ambassadeurschap oplevert">
         <div className={styles.valueInner}>
-          <header className={styles.valueHeader}>
-            <p className={styles.handwritten}>Samen zichtbaar betrokken</p>
-            <div className={styles.valueHeaderGrid}>
-              <h2 id="value-title">Een klein gebaar. Een blijvende plek.</h2>
-              <p>
-                Het ambassadeurschap is bedoeld voor organisaties die de missie van Stuk Verdriet
-                onderschrijven en daar op een rustige, geloofwaardige manier naast willen staan.
-              </p>
-            </div>
-          </header>
           <div className={styles.benefits}>
             {benefits.map(({ icon: Icon, title, text }) => (
               <article className={styles.benefit} key={title}>
