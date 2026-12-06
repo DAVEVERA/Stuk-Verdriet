@@ -2,44 +2,66 @@
 
 import { useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
-import { site } from "@/lib/site";
 import styles from "./page.module.css";
 
 export function AmbassadorContactForm() {
   const [feedback, setFeedback] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
+
     const formData = new FormData(event.currentTarget);
     const organisation = String(formData.get("organisatie") ?? "").trim();
     const contactName = String(formData.get("naam") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const website = String(formData.get("website") ?? "").trim();
     const message = String(formData.get("bericht") ?? "").trim();
-    const subject = `Ambassadeur worden - ${organisation}`;
-    const body = [
-      "Hallo Stuk Verdriet,",
-      "",
-      "Wij hebben interesse om ambassadeur te worden.",
-      "",
-      `Organisatie: ${organisation}`,
-      `Contactpersoon: ${contactName}`,
-      `E-mailadres: ${email}`,
-      `Website: ${website || "Niet ingevuld"}`,
-      "",
-      "Toelichting:",
-      message || "Geen aanvullende toelichting.",
-      "",
-      "Met vriendelijke groet,",
-      contactName
-    ].join("\n");
+    const websiteField = String(formData.get("website_field") ?? "").trim();
 
-    setFeedback("Je e-mailprogramma wordt geopend met de aanvraag ingevuld.");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitting(true);
+    setFeedback("");
+
+    try {
+      const response = await fetch("/api/ambassadeur-aanvraag", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          organisation,
+          contactName,
+          email,
+          website,
+          message,
+          websiteField
+        })
+      });
+      const result = await response.json() as { error?: string; success?: boolean };
+
+      if (!response.ok || !result.success) {
+        setFeedback(result.error || "De aanvraag kon niet worden verzonden.");
+        return;
+      }
+
+      event.currentTarget.reset();
+      setFeedback("Je aanvraag is verzonden naar info@stukverdriet.com.");
+    } catch {
+      setFeedback("De aanvraag kon niet worden verzonden. Probeer het later opnieuw.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <form className={styles.form} onSubmit={prepareEmail}>
+    <form className={styles.form} onSubmit={submitRequest}>
+      <input
+        aria-hidden="true"
+        autoComplete="off"
+        className={styles.honeypot}
+        name="website_field"
+        tabIndex={-1}
+        type="text"
+      />
       <div className={styles.formGrid}>
         <label>
           Organisatienaam
@@ -63,11 +85,11 @@ export function AmbassadorContactForm() {
         <textarea name="bericht" rows={5} maxLength={1200} />
       </label>
       <div className={styles.formFooter}>
-        <button className={styles.submitButton} type="submit">
-          <Mail size={18} aria-hidden="true" /> Maak aanvraag klaar
+        <button className={styles.submitButton} type="submit" disabled={submitting}>
+          <Mail size={18} aria-hidden="true" /> {submitting ? "Aanvraag verzenden..." : "Verstuur aanvraag"}
         </button>
         <p>
-          Na de klik opent je eigen e-mailprogramma. Er worden op deze pagina geen formuliergegevens opgeslagen.
+          De aanvraag wordt rechtstreeks verzonden naar info@stukverdriet.com.
         </p>
       </div>
       <p className={styles.feedback} role="status" aria-live="polite">{feedback}</p>

@@ -3,10 +3,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
-import { site } from "@/lib/site";
 import styles from "./PodcastFriendCallout.module.css";
-
-const friendMailHref = `mailto:${site.email}?subject=${encodeURIComponent("Ik wil Vriend worden van de podcast")}`;
 
 export function PodcastFriendCallout() {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,7 +67,7 @@ export function PodcastFriendCallout() {
               <li><Check size={18} aria-hidden="true" /> Persoonlijk contact over aanmelden en de praktische afhandeling</li>
             </ul>
             <div className={styles.actions}>
-              <a className={styles.mailLink} href={friendMailHref}>Ik wil Vriend worden</a>
+              <a className={styles.mailLink} href="/word-ambassadeur#interesse">Ik wil Vriend worden</a>
               <small>We nemen persoonlijk contact met je op.</small>
             </div>
           </article>

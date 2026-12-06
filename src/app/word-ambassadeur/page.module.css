@@ -482,6 +482,11 @@
   padding: clamp(24px, 5vw, 44px);
 }
 
+.honeypot {
+  left: -9999px;
+  position: absolute;
+}
+
 .formGrid {
   display: grid;
   gap: 20px;
