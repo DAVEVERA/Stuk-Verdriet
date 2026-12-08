@@ -98,7 +98,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#425645"
+  themeColor: "#425645",
+  viewportFit: "cover"
 };
 
 function buildWebsiteJsonLd(logoUrl: string) {

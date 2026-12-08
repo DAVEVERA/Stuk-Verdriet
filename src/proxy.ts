@@ -1,6 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
-import { hasRouteAccess, isProtectedRoute, isShopRoute, routeAccessCookie } from "@/lib/route-password";
+import {
+  hasRouteAccess,
+  hasRoutePasswordConfigured,
+  isProtectedRoute,
+  isShopRoute,
+  routeAccessCookie
+} from "@/lib/route-password";
 import { isHiddenShopPath } from "@/lib/shop-visibility";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -42,13 +48,15 @@ export async function proxy(request: NextRequest) {
 
   if (isProtectedRoute(request.nextUrl.pathname)) {
     if (isShopRoute(request.nextUrl.pathname)) {
-      const hasAccess = await hasRouteAccess(request.cookies.get(routeAccessCookie)?.value);
-      if (!hasAccess) {
-        const loginUrl = new URL("/toegang", request.url);
-        loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
-        const redirectResponse = NextResponse.redirect(loginUrl);
-        redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
-        return redirectResponse;
+      if (hasRoutePasswordConfigured()) {
+        const hasAccess = await hasRouteAccess(request.cookies.get(routeAccessCookie)?.value);
+        if (!hasAccess) {
+          const loginUrl = new URL("/toegang", request.url);
+          loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+          const redirectResponse = NextResponse.redirect(loginUrl);
+          redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+          return redirectResponse;
+        }
       }
     } else if (!user) {
       const loginUrl = new URL("/login", request.url);
@@ -58,7 +66,9 @@ export async function proxy(request: NextRequest) {
       return redirectResponse;
     }
 
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (!isShopRoute(request.nextUrl.pathname) || hasRoutePasswordConfigured()) {
+      response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
   }
 
   return response;

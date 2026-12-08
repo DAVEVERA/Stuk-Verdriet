@@ -23,12 +23,22 @@ export function RouteShell({
 }: RouteShellProps) {
   const pathname = usePathname();
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isShopRoute = pathname === "/shop" || pathname.startsWith("/shop/");
 
   if (isAdminRoute) {
     return (
       <div className={styles.adminShell}>
         <main className={styles.adminMain}>{children}</main>
       </div>
+    );
+  }
+
+  if (isShopRoute) {
+    return (
+      <>
+        {children}
+        {cookieConsent}
+      </>
     );
   }
 

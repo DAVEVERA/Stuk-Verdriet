@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getApprovedCommunityPosts, getPublishedEpisodes } from "@/lib/content";
+import { getPublishedShopProducts } from "@/lib/shop";
 import { canonicalSiteUrl } from "@/lib/site";
 import { getThemeArticles } from "@/lib/theme-articles";
 
@@ -8,6 +9,7 @@ const homepageContentLastModified = "2026-08-19";
 
 const staticPaths = [
   "",
+  "/shop",
   "/podcast",
   "/themas",
   "/community",
@@ -17,7 +19,9 @@ const staticPaths = [
   "/wie-zijn-wij",
   "/beleidsplan",
   "/bestuur-en-beloningsbeleid",
-  "/stichtingsgegevens"
+  "/stichtingsgegevens",
+  "/levering-betaling",
+  "/retourbeleid"
 ] as const;
 
 export const revalidate = 3600;
@@ -41,9 +45,10 @@ function canonicalUrl(pathname: string) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [episodes, posts] = await Promise.all([
+  const [episodes, posts, shopProducts] = await Promise.all([
     getPublishedEpisodes(),
-    getApprovedCommunityPosts()
+    getApprovedCommunityPosts(),
+    getPublishedShopProducts()
   ]);
   const themes = await getThemeArticles();
 
@@ -82,6 +87,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({
       url: canonicalUrl(`/community/${post.slug}`),
       lastModified: validDate(post.updated_at ?? post.created_at)
+    });
+  }
+
+  for (const product of shopProducts) {
+    if (!product.slug) continue;
+    entries.push({
+      url: canonicalUrl(`/shop/${product.slug}`),
+      lastModified: validDate(product.updated_at ?? product.created_at)
     });
   }
 

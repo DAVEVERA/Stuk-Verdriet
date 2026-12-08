@@ -381,13 +381,25 @@ export type SponsorLogo = {
   status: ContentStatus;
 };
 
+export type ShopProductCategory = "kaarsen" | "geschenk" | "aandenken";
+
+export type ShopProductSpec = {
+  label: string;
+  value: string;
+};
+
 export type ShopProduct = {
   id: string;
   title: string;
   slug: string;
+  subtitle?: string | null;
+  edition_label?: string | null;
+  category?: ShopProductCategory | null;
   description: string | null;
   short_description: string | null;
   image_url: string | null;
+  image_alt?: string | null;
+  specs?: ShopProductSpec[] | null;
   price_cents: number;
   currency: string;
   inventory_count: number | null;
@@ -402,18 +414,35 @@ export type ShopProduct = {
 
 export type ShopOrderItem = {
   product_id: string;
+  slug?: string;
   title: string;
   quantity: number;
   unit_amount_cents: number;
   currency: string;
+  image_url?: string | null;
+};
+
+export type ShopShippingAddress = {
+  recipient_name: string;
+  street: string;
+  postal_code: string;
+  city: string;
+  country: string;
 };
 
 export type ShopOrder = {
   id: string;
   customer_email: string | null;
+  customer_name?: string | null;
   status: ShopOrderStatus;
+  subtotal_cents?: number;
+  shipping_cents?: number;
   total_cents: number;
   currency: string;
+  is_gift?: boolean;
+  gift_message?: string | null;
+  shipping_address?: ShopShippingAddress | null;
+  idempotency_key?: string | null;
   stripe_checkout_session_id: string | null;
   stripe_payment_intent_id: string | null;
   items: ShopOrderItem[];
