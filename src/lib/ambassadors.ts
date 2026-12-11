@@ -43,5 +43,10 @@ export const ambassadorLogos: AmbassadorLogo[] = [
     name: "Vullings Media",
     image: "/img/Sponsors/vullingsmedia.png",
     website: "https://www.vullingsmedia.nl"
+  },
+  {
+    name: "Oogvoororen.nl",
+    image: "/img/Sponsors/oogvoororen.png",
+    website: "https://www.oogvoororen.nl"
   }
 ];
